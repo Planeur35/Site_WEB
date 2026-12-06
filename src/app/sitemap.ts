@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
+import { disabledPageKeys } from '@/lib/optionalPages';
 import { sanityFetch } from '@/lib/sanity/fetch';
-import { allArticlesQuery, allFlightStoriesQuery } from '@/lib/sanity/queries';
-import type { Article, FlightStory } from '@/lib/sanity/types';
+import { allArticlesQuery, allFlightStoriesQuery, siteSettingsQuery } from '@/lib/sanity/queries';
+import type { Article, FlightStory, SiteSettings } from '@/lib/sanity/types';
 
 export const revalidate = 60;
 
@@ -28,10 +29,16 @@ const priorityMap: Record<string, number> = {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
+  // Optional pages that are switched off are left out
+  const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
+  const off = disabledPageKeys(settings);
+  const optionalPaths: Record<string, string> = { '/webcam': 'webcam', '/galerie': 'gallery' };
+
   // Static pages for both locales
   for (const [key, value] of Object.entries(routing.pathnames)) {
     // Skip dynamic routes like /actualites/[slug] and /recits/[slug]
     if (key.includes('[')) continue;
+    if (optionalPaths[key] && off.includes(optionalPaths[key])) continue;
 
     const priority = priorityMap[key] ?? 0.5;
     const changeFrequency = priority >= 0.8 ? 'weekly' : 'monthly';

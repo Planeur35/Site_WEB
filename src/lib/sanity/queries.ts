@@ -2,7 +2,11 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0]`;
 
 export const allPartnersQuery = `*[_type == "partner"] | order(sortOrder asc, name asc)`;
 
-export const pricingPageQuery = `*[_type == "pricingPage"][0]`;
+export const pricingPageQuery = `*[_type == "pricingPage"][0]{
+  ...,
+  "officialSheetUrl": officialSheet.asset->url,
+  "officialSheetSize": officialSheet.asset->size
+}`;
 
 export const joinPageQuery = `*[_type == "joinPage"][0]`;
 

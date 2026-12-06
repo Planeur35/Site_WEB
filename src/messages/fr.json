@@ -188,9 +188,9 @@
   },
   "pricingPage": {
     "heroKicker": "Tarifs",
-    "heroTitle": "Les tarifs",
+    "heroTitle": "Prix de toutes les prestations",
     "allKicker": "Grille tarifaire",
-    "allTitle": "Tous les tarifs",
+    "allTitle": "Combien ça coûte ?",
     "columnOffer": "Offre",
     "allAges": "tous âges",
     "groups": {
@@ -209,7 +209,8 @@
     "total": "Total de la saison",
     "unavailable": "Non renseigné",
     "empty": "Les tarifs seront publiés prochainement. En attendant, écrivez-nous.",
-    "cta": "Rejoindre l’association"
+    "cta": "Rejoindre l’association",
+    "officialSheet": "Fiche officielle des tarifs (PDF)"
   },
   "join": {
     "heroKicker": "Venez voler !",

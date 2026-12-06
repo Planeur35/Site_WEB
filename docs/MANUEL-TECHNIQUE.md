@@ -183,7 +183,7 @@ Depuis la reprise du design de Site_WEB (octobre 2026), le contenu des pages vie
 | Nos planeurs `/planeurs` | Nos planeurs (`aircraft`), triés par catégorie puis ordre | 🟢 sous 60 s |
 | Venez voler ! `/adherer` | Document « Page « Venez voler ! » » (type `joinPage`) : introduction « Rejoindre l'association », trois rubriques (Je découvre, J'apprends à piloter, Je suis breveté ou activité à la carte), comment s'inscrire ; sous-menu dans l'en-tête | 🟢 sous 60 s |
 | Venez essayer `/decouvrir` | Document « Page « Venez essayer » » (type `discoverPage`) : vols d'initiation, réservation et paiement en ligne (textes enrichis), questions fréquentes ; prix de la fiche `tariff` « Vol d'initiation » ; lien de paiement des Réglages ; sous-menu dans l'en-tête | 🟢 sous 60 s |
-| Tarifs `/tarifs` (menu sandwich) | Document « Textes et exemples de saison » (type `pricingPage`, dans l'entrée Tarifs du Studio) : introduction et exemples de coût d'une saison ; la grille (trois rubriques : Je découvre, J'apprends à piloter, Je suis breveté ou activité à la carte) et les totaux viennent des fiches `tariff` (champ `group` facultatif pour changer de rubrique ; offres treuillée et remorqué comprises) (offres de la saison ; catégorie d'âge obligatoire : moins de 25 ans, plus de 25 ans ou tous âges ; ordre d'affichage par `sortOrder`) | 🟢 sous 60 s |
+| Tarifs `/tarifs` (menu sandwich) | Document « Textes et exemples de saison » (type `pricingPage`, dans l'entrée Tarifs du Studio) : introduction et exemples de coût d'une saison ; la grille (trois rubriques : Je découvre, J'apprends à piloter, Je suis breveté ou activité à la carte) et les totaux viennent des fiches `tariff` (champ `group` facultatif pour changer de rubrique ; offres treuillée et remorqué comprises) (offres de la saison ; catégorie d'âge obligatoire : moins de 25 ans, plus de 25 ans ou tous âges ; ordre d'affichage par `sortOrder`) ; fiche officielle en PDF : champ `officialSheet` (fichier déposé dans le Studio, lien en haut de page) | 🟢 sous 60 s |
 | Partenaires (panneau latéral de `/association`) | Type `partner` : nom, logo, site, ordre ; le nom s'affiche sous chaque logo | 🟢 sous 60 s |
 | Bouton orange « Réserver un vol d'initiation » (en-tête, à droite du menu) | Aucune donnée : libellé fixe, renvoie vers `/decouvrir` (les tarifs n'y sont plus affichés) | — |
 | Actualités `/actualites` | Actualités (`article`) et Agenda (`event`) ; les événements passés disparaissent seuls | 🟢 sous 60 s |
@@ -369,3 +369,7 @@ Analyse de planeur35.org faite le 11/10/2026 à partir de ce que le site expose 
 ---
 
 *Manuel reconstitué le 11 octobre 2026 à partir du dépôt, de la spécification et du site en ligne.*
+
+### Pages optionnelles (Webcam, Galerie)
+
+Les champs `showWebcamPage` et `showGalleryPage` de Réglages du site (onglet « Pages optionnelles », décochés par défaut) commandent l'affichage des pages `/webcam` et `/galerie` : menu sandwich, pied de page (`lib/optionalPages.ts`), plan du site, et accès direct (`notFound()` tant qu'elles sont désactivées).

@@ -188,9 +188,9 @@
   },
   "pricingPage": {
     "heroKicker": "Prices",
-    "heroTitle": "Prices",
+    "heroTitle": "Prices for all our services",
     "allKicker": "Price list",
-    "allTitle": "All prices",
+    "allTitle": "How much does it cost?",
     "columnOffer": "Offer",
     "allAges": "all ages",
     "groups": {
@@ -209,7 +209,8 @@
     "total": "Season total",
     "unavailable": "Not available",
     "empty": "Prices will be published soon. Meanwhile, write to us.",
-    "cta": "Join the association"
+    "cta": "Join the association",
+    "officialSheet": "Official price sheet (PDF)"
   },
   "join": {
     "heroKicker": "Come and fly!",

@@ -112,7 +112,7 @@ export default async function ClubPage({ params }: { params: Promise<{ locale: s
         {partners.length > 0 && (
           <div
             id="partenaires"
-            className="scroll-mt-40 px-4 pb-16 sm:px-6 md:px-8 xl:sticky xl:top-32 xl:max-h-[calc(100vh-9rem)] xl:self-start xl:overflow-y-auto xl:px-0 xl:pb-0 xl:pt-24"
+            className="scroll-mt-40 px-4 pb-16 sm:px-6 md:px-8 xl:sticky xl:top-32 xl:max-h-[calc(100vh-9rem)] xl:self-start xl:overflow-y-auto xl:px-0 xl:pb-0 xl:pt-14"
           >
             <PartnersPanel partners={partners} kicker={t('partnersKicker')} title={t('partnersTitle')} />
           </div>

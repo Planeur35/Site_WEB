@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { buildMetadata } from '@/lib/metadata';
 import EmptyState from '@/components/ui/EmptyState';
@@ -8,8 +9,8 @@ import Section from '@/components/ui/Section';
 import { sanityFetch } from '@/lib/sanity/fetch';
 import { urlFor } from '@/lib/sanity/image';
 import { localize } from '@/lib/sanity/localize';
-import { allGalleryImagesQuery } from '@/lib/sanity/queries';
-import type { GalleryImage } from '@/lib/sanity/types';
+import { allGalleryImagesQuery, siteSettingsQuery } from '@/lib/sanity/queries';
+import type { GalleryImage, SiteSettings } from '@/lib/sanity/types';
 
 export const revalidate = 60;
 
@@ -23,6 +24,10 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('gallery');
+
+  // Switched off by default: Studio → Réglages du site → Pages optionnelles
+  const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
+  if (!settings?.showGalleryPage) notFound();
 
   const images = (await sanityFetch<GalleryImage[]>(allGalleryImagesQuery, []))
     .filter((img) => img.image?.asset)

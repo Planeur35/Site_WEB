@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { FULL_NAV } from "@/components/layout/navItems";
+import { disabledPageKeys } from "@/lib/optionalPages";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import { localize } from "@/lib/sanity/localize";
 import { siteSettingsQuery } from "@/lib/sanity/queries";
@@ -21,6 +22,8 @@ export default async function Footer() {
   const tc = await getTranslations("common");
   const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
   const tagline = localize(settings?.tagline, locale);
+  // Optional pages that are switched off in the Studio are left out of the list
+  const hidden = disabledPageKeys(settings);
 
   return (
     <footer className="mt-8 bg-nuit text-sky-100/80">
@@ -39,7 +42,7 @@ export default async function Footer() {
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.3em] text-sky-300">{t("navigation")}</p>
           <ul className="mt-4 grid grid-cols-2 gap-x-6 md:grid-cols-1">
-            {FULL_NAV.map((item) => (
+            {FULL_NAV.filter((item) => !hidden.includes(item.key)).map((item) => (
               <li key={item.key}>
                 <Link href={item.href} className="inline-flex min-h-9 items-center text-sm hover:text-white">
                   {tNav(item.key)}

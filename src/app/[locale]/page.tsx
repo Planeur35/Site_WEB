@@ -77,7 +77,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const cards = [
     { href: '/decouvrir' as const, kicker: t('cardTryKicker'), title: t('cardTryTitle'), text: t('cardTryText') },
-    { href: { pathname: '/club' as const, hash: 'formation' }, kicker: t('cardLearnKicker'), title: t('cardLearnTitle'), text: t('cardLearnText') },
+    { href: { pathname: '/adherer' as const, hash: 'japprends' }, kicker: t('cardLearnKicker'), title: t('cardLearnTitle'), text: t('cardLearnText') },
     { href: '/adherer' as const, kicker: t('cardJoinKicker'), title: t('cardJoinTitle'), text: t('cardJoinText') },
   ];
 

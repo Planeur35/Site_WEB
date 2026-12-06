@@ -44,6 +44,7 @@ export default defineType({
     { name: 'contact', title: 'Contact et réseaux' },
     { name: 'links', title: 'Liens pratiques' },
     { name: 'legal', title: 'Mentions légales' },
+    { name: 'optional', title: 'Pages optionnelles' },
   ],
   fields: [
     defineField({
@@ -125,6 +126,25 @@ export default defineType({
     localizedBlocks({ name: 'pricingMembership', title: '(Ancien) Adhésion à l’association (membres)', description: LEGACY_JOIN, group: 'legacy' }),
     localizedBlocks({ name: 'pricingTraining', title: '(Ancien) Pack formation', description: LEGACY_JOIN, group: 'legacy' }),
     localizedBlocks({ name: 'pricingAdvanced', title: '(Ancien) Pack complément de formation', description: LEGACY_JOIN, group: 'legacy' }),
+
+    defineField({
+      name: 'showWebcamPage',
+      title: 'Afficher la page Webcam',
+      description:
+        'Décoché (par défaut) : la page n’est ni dans le menu, ni dans le plan du site, ni accessible par son adresse. Cochez pour la rétablir (environ une minute après la publication). L’adresse de l’image se règle dans l’onglet « Contact et réseaux ».',
+      type: 'boolean',
+      initialValue: false,
+      group: 'optional',
+    }),
+    defineField({
+      name: 'showGalleryPage',
+      title: 'Afficher la page Galerie',
+      description:
+        'Décoché (par défaut) : la page n’est ni dans le menu, ni dans le plan du site, ni accessible par son adresse. Cochez pour la rétablir (environ une minute après la publication). Les photos se saisissent dans « Galerie photos ».',
+      type: 'boolean',
+      initialValue: false,
+      group: 'optional',
+    }),
 
     defineField({ name: 'contactEmail', title: 'Adresse e-mail de l’association', type: 'string', group: 'contact' }),
     defineField({ name: 'contactPhone', title: 'Téléphone de l’association', type: 'string', group: 'contact' }),
