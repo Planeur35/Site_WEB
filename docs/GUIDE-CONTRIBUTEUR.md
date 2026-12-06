@@ -1117,3 +1117,11 @@ Dans les listes du Studio (Actualités, Agenda, Pages de l'association, Récits 
 #### Lien WeGlide de l'association
 
 Le lien saisi dans **Réglages du site** (champ « Page WeGlide de l'association ») s'affiche dans les **liens pratiques**, rubrique Communauté, et sous les récits de vols.
+
+#### Fiche officielle des tarifs (PDF)
+
+Dans **Tarifs** → **Textes et exemples de saison**, champ **Fiche officielle des tarifs (PDF)** : glissez le fichier PDF (de préférence moins de 20 Mo) puis **Publish**. Un bouton « Fiche officielle des tarifs (PDF) », avec la taille du fichier, apparaît alors en haut de la page Tarifs. Pour remplacer la fiche, déposez-en une nouvelle. Sans fichier, le bouton n'apparaît pas.
+
+#### Activer ou désactiver les pages Webcam et Galerie
+
+Dans **Réglages du site**, onglet **Pages optionnelles**, deux cases à cocher : **Afficher la page Webcam** et **Afficher la page Galerie**. Elles sont décochées par défaut : la page est alors absente du menu, du pied de page et du plan du site, et son adresse renvoie une page introuvable. Cochez la case puis **Publish** pour la rétablir (environ une minute plus tard). Les contenus (image de la webcam, photos de la galerie) restent en place dans le Studio.

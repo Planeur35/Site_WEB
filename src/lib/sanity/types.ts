@@ -82,6 +82,8 @@ export interface SiteSettings {
   legalId?: string;
   publicationDirector?: string;
   ffvpNumber?: string;
+  showWebcamPage?: boolean;
+  showGalleryPage?: boolean;
 }
 
 /** Pages whose header photo can be set in Studio → Réglages du site → Photos d’en-tête. */
@@ -272,6 +274,9 @@ export interface PricingScenario {
 
 export interface PricingPage {
   intro?: LocalizedRichText;
+  /** URL and size (bytes) of the official price sheet, read from the uploaded file. */
+  officialSheetUrl?: string;
+  officialSheetSize?: number;
   scenarios?: PricingScenario[];
   notes?: LocalizedRichText;
 }

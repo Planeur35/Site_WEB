@@ -9,7 +9,12 @@ import LanguageToggle from "@/components/layout/LanguageToggle";
 import FlightCta from "@/components/layout/FlightCta";
 import { FULL_NAV, HEADER_NAV } from "@/components/layout/navItems";
 
-export default function Header() {
+interface HeaderProps {
+  /** Navigation keys of the pages that are switched off (see lib/optionalPages.ts): left out of the menu. */
+  hiddenPages?: string[];
+}
+
+export default function Header({ hiddenPages = [] }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   // The logo is large at the top of a page and shrinks once the visitor scrolls, to keep the sticky bar slim.
   const [scrolled, setScrolled] = useState(false);
@@ -124,7 +129,7 @@ export default function Header() {
 
       <nav id="full-menu" hidden={!menuOpen} className="border-t border-sky-900/15 bg-ciel" aria-label={t("fullNav")}>
         <div className="mx-auto flex max-h-[calc(100vh-7rem)] max-w-5xl flex-col overflow-y-auto px-4 py-4 sm:px-6 md:px-8">
-          {FULL_NAV.map((item) => (
+          {FULL_NAV.filter((item) => !hiddenPages.includes(item.key)).map((item) => (
             <Link
               key={item.key}
               href={item.href}

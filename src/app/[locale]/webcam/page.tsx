@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { buildMetadata } from '@/lib/metadata';
 import EmptyState from '@/components/ui/EmptyState';
@@ -22,6 +23,8 @@ export default async function WebcamPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   const t = await getTranslations('webcam');
   const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
+  // Switched off by default: Studio → Réglages du site → Pages optionnelles
+  if (!settings?.showWebcamPage) notFound();
 
   return (
     <>

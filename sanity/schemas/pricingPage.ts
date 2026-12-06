@@ -17,6 +17,14 @@ export default defineType({
       description: 'Affiché en haut de la page, au-dessus de la grille des tarifs. Les montants se saisissent dans « Tarifs (montants) ».',
     }),
     defineField({
+      name: 'officialSheet',
+      title: 'Fiche officielle des tarifs (PDF)',
+      description:
+        'Le document PDF officiel, que les visiteurs peuvent télécharger depuis la page Tarifs. Glissez le fichier ici (de préférence moins de 20 Mo) ; pour le remplacer, déposez-en un nouveau. Sans fichier, le lien n’apparaît pas.',
+      type: 'file',
+      options: { accept: 'application/pdf' },
+    }),
+    defineField({
       name: 'scenarios',
       title: 'Exemples de coût d’une saison',
       description:

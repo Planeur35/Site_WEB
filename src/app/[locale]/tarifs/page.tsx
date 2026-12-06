@@ -82,6 +82,14 @@ function orderOf(tariffs: Tariff[], offer: TariffOffer): number {
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
+/** « 240 Ko » or « 1,2 Mo » (« KB » / « MB » in English). */
+function formatFileSize(bytes: number, locale: string): string {
+  const megabytes = bytes / 1_000_000;
+  return megabytes >= 1
+    ? new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', unitDisplay: 'short', maximumFractionDigits: 1 }).format(megabytes)
+    : new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilobyte', unitDisplay: 'short', maximumFractionDigits: 0 }).format(bytes / 1000);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta.pricing' });
@@ -102,6 +110,7 @@ export default async function PricingPageRoute({ params }: { params: Promise<{ l
 
   const intro = nonEmpty(localize(page?.intro, locale));
   const notes = nonEmpty(localize(page?.notes, locale));
+  const sheetSize = page?.officialSheetSize ? formatFileSize(page.officialSheetSize, locale) : null;
 
   // ---- Price list: « Je découvre », « J’apprends à piloter », « Je suis breveté ou activité à la carte » ----
   const groups = GROUP_ORDER.map(({ key, anchor }) => {
@@ -158,6 +167,14 @@ export default async function PricingPageRoute({ params }: { params: Promise<{ l
       <Section id="grille" kicker={t('allKicker')} title={t('allTitle')}>
         {isEmpty && <EmptyState>{t('empty')}</EmptyState>}
         {intro && <PortableText value={intro} className="mb-10 max-w-3xl" />}
+        {page?.officialSheetUrl && (
+          <p className="mb-10">
+            <Button href={page.officialSheetUrl} external variant="outline">
+              {t('officialSheet')}
+              {sheetSize && ` · ${sheetSize}`}
+            </Button>
+          </p>
+        )}
 
         <div className="space-y-14">
           {groups.map((group) => (
