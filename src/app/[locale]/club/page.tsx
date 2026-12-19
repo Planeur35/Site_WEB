@@ -6,15 +6,14 @@ import { CLUB_ANCHORS } from '@/components/layout/navItems';
 import PortableText from '@/components/sanity/PortableText';
 import PartnersPanel from '@/components/ui/PartnersPanel';
 import EmptyState from '@/components/ui/EmptyState';
-import Kicker from '@/components/ui/Kicker';
 import SitePageHero from '@/components/ui/SitePageHero';
 import SanityPhoto from '@/components/ui/SanityPhoto';
 import Section from '@/components/ui/Section';
 import { sanityFetch } from '@/lib/sanity/fetch';
 import { imageDimensions, urlFor } from '@/lib/sanity/image';
 import { localize } from '@/lib/sanity/localize';
-import { allClubPagesQuery, allPartnersQuery, clubHistoryQuery } from '@/lib/sanity/queries';
-import type { ClubHistory, ClubPage, ClubSection, Partner } from '@/lib/sanity/types';
+import { allClubPagesQuery, allPartnersQuery } from '@/lib/sanity/queries';
+import type { ClubPage, ClubSection, Partner } from '@/lib/sanity/types';
 
 export const revalidate = 60;
 
@@ -32,9 +31,8 @@ export default async function ClubPage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations('club');
   const tNav = await getTranslations('nav');
 
-  const [pages, history, partners] = await Promise.all([
+  const [pages, partners] = await Promise.all([
     sanityFetch<ClubPage[]>(allClubPagesQuery, []),
-    sanityFetch<ClubHistory | null>(clubHistoryQuery, null),
     sanityFetch<Partner[]>(allPartnersQuery, []),
   ]);
 
@@ -51,7 +49,7 @@ export default async function ClubPage({ params }: { params: Promise<{ locale: s
       {/* Content on the left; the partners stay in view in a side panel on the right (below the content on narrower screens) */}
       <div className="mx-auto max-w-7xl xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-8 xl:pr-8">
         <div>
-          {sections.length === 0 && !history && (
+          {sections.length === 0 && (
             <Section title={t('emptyTitle')}>
               <EmptyState>{t('empty')}</EmptyState>
             </Section>
@@ -88,26 +86,6 @@ export default async function ClubPage({ params }: { params: Promise<{ locale: s
             );
           })}
 
-          {history && (
-            <Section id={CLUB_ANCHORS.history} kicker={tNav('history')} title={localize(history.title, locale) ?? tNav('history')}>
-              <div className="max-w-3xl">
-                {localize(history.intro, locale) && (
-                  <p className="font-serif font-normal text-xl leading-relaxed text-slate-800 first-letter:float-left first-letter:mr-3 first-letter:text-6xl first-letter:font-bold first-letter:text-sky-950">
-                    {localize(history.intro, locale)}
-                  </p>
-                )}
-                <PortableText value={localize(history.body, locale)} className="mt-8" />
-                {history.anecdotes?.map((a) => (
-                  <aside key={a._key} className="mt-8 border-l-2 border-sky-500 py-1 pl-6">
-                    <Kicker>
-                      {t('anecdote')} · {localize(a.title, locale)}
-                    </Kicker>
-                    <p className="font-serif font-normal text-lg leading-relaxed text-slate-700">{localize(a.text, locale)}</p>
-                  </aside>
-                ))}
-              </div>
-            </Section>
-          )}
         </div>
         {partners.length > 0 && (
           <div

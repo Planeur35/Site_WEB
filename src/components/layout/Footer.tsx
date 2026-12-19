@@ -5,8 +5,8 @@ import { FULL_NAV } from "@/components/layout/navItems";
 import { disabledPageKeys } from "@/lib/optionalPages";
 import { sanityFetch } from "@/lib/sanity/fetch";
 import { localize } from "@/lib/sanity/localize";
-import { siteSettingsQuery } from "@/lib/sanity/queries";
-import type { SiteSettings } from "@/lib/sanity/types";
+import { clubHistoryQuery, siteSettingsQuery } from "@/lib/sanity/queries";
+import type { ClubHistory, SiteSettings } from "@/lib/sanity/types";
 
 const SOCIAL_LABELS: Record<string, string> = {
   facebook: "Facebook",
@@ -21,9 +21,10 @@ export default async function Footer() {
   const tNav = await getTranslations("nav");
   const tc = await getTranslations("common");
   const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
+  const history = await sanityFetch<ClubHistory | null>(clubHistoryQuery, null);
   const tagline = localize(settings?.tagline, locale);
   // Optional pages that are switched off in the Studio are left out of the list
-  const hidden = disabledPageKeys(settings);
+  const hidden = disabledPageKeys(settings, history);
 
   return (
     <footer className="mt-8 bg-nuit text-sky-100/80">

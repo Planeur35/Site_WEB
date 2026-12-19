@@ -48,7 +48,7 @@
     },
     "club": {
       "title": "The association",
-      "description": "The association: who we are, the airfield and its flying area, training, advanced training, competition and association history."
+      "description": "The association: who we are, the airfield and its flying area, training, advanced training, competition and disability."
     },
     "gliders": {
       "title": "Our gliders",
@@ -93,6 +93,10 @@
     "pricing": {
       "title": "Prices",
       "description": "All prices of the Planeurs d’Ille-et-Vilaine gliding association, with an example of the cost of a full season."
+    },
+    "history": {
+      "title": "Association history",
+      "description": "The history of the Planeurs d’Ille-et-Vilaine gliding association: how it began, its milestones and its anecdotes."
     }
   },
   "home": {
@@ -126,6 +130,10 @@
     "anecdote": "Anecdote",
     "partnersKicker": "They support us",
     "partnersTitle": "Our partners"
+  },
+  "history": {
+    "heroKicker": "History",
+    "heroTitle": "Association history"
   },
   "gliders": {
     "heroKicker": "The fleet",

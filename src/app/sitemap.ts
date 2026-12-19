@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { disabledPageKeys } from '@/lib/optionalPages';
 import { sanityFetch } from '@/lib/sanity/fetch';
-import { allArticlesQuery, allFlightStoriesQuery, siteSettingsQuery } from '@/lib/sanity/queries';
-import type { Article, FlightStory, SiteSettings } from '@/lib/sanity/types';
+import { allArticlesQuery, allFlightStoriesQuery, clubHistoryQuery, siteSettingsQuery } from '@/lib/sanity/queries';
+import type { Article, ClubHistory, FlightStory, SiteSettings } from '@/lib/sanity/types';
 
 export const revalidate = 60;
 
@@ -31,8 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Optional pages that are switched off are left out
   const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
-  const off = disabledPageKeys(settings);
-  const optionalPaths: Record<string, string> = { '/webcam': 'webcam', '/galerie': 'gallery' };
+  const history = await sanityFetch<ClubHistory | null>(clubHistoryQuery, null);
+  const off = disabledPageKeys(settings, history);
+  const optionalPaths: Record<string, string> = { '/webcam': 'webcam', '/galerie': 'gallery', '/histoire': 'history' };
 
   // Static pages for both locales
   for (const [key, value] of Object.entries(routing.pathnames)) {

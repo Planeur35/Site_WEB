@@ -215,7 +215,7 @@ Tout s'affiche en ligne **moins d'une minute** après **Publish**.
 | Agenda | Actualités, partie « Événements à venir » |
 | Galerie photos | Galerie |
 | Pages de l'association | L'association : une section par page (présentation, plateforme, activité, formation, perfectionnement, compétition, handicap) |
-| Histoire de l'association | L'association, partie « Histoire », au format magazine avec encarts d'anecdotes |
+| Histoire de l'association | Page « Histoire de l'association » (menu sandwich, pied de page), au format magazine avec encarts d'anecdotes ; invisible tant qu'elle est vide |
 | Nos planeurs | Nos planeurs |
 | Page « Venez voler ! » | Venez voler ! (rejoindre l'association : introduction, adhésion, packs de formation, comment s'inscrire) |
 | Tarifs, « Textes et exemples de saison » | Tarifs (introduction, exemples de coût d'une saison) |
@@ -321,7 +321,7 @@ La grille « Tous les tarifs » se construit toute seule à partir des fiches **
 2. **Titre de la section**, **Introduction** (2 ou 3 phrases), **Photo principale**, **Texte** (avec des *Titres de section* pour les sous-parties). Pour la formation, un **Schéma du cursus** peut être ajouté en image.
 3. **Publish**. Les sections apparaissent sur la page Le club dans l'ordre du menu.
 
-L'**Histoire de l'association** (document unique) se remplit de la même façon, avec en plus des **encarts d'anecdotes**. Chaque **Récit de vol** est une page de type magazine : titre, **adresse de la page** (bouton *Generate*), date du vol, planeur, photo, introduction, récit (avec photos insérées dans le texte), encarts d'anecdotes et lien WeGlide. La page Récits de vols en propose **6 au maximum** (les plus récents), chacun dans une case avec sa photo et son titre ; les cases se répartissent selon leur nombre. Jamais de nom de pilote ou d'élève.
+L'**Histoire de l'association** (document unique, sa propre page, invisible tant qu'elle est vide) se remplit de la même façon, avec en plus des **encarts d'anecdotes**. Chaque **Récit de vol** est une page de type magazine : titre, **adresse de la page** (bouton *Generate*), date du vol, planeur, photo, introduction, récit (avec photos insérées dans le texte), encarts d'anecdotes et lien WeGlide. La page Récits de vols en propose **6 au maximum** (les plus récents), chacun dans une case avec sa photo et son titre ; les cases se répartissent selon leur nombre. Jamais de nom de pilote ou d'élève.
 
 #### Pas à pas : réglages du site
 
@@ -1125,3 +1125,7 @@ Dans **Tarifs** → **Textes et exemples de saison**, champ **Fiche officielle d
 #### Activer ou désactiver les pages Webcam et Galerie
 
 Dans **Réglages du site**, onglet **Pages optionnelles**, deux cases à cocher : **Afficher la page Webcam** et **Afficher la page Galerie**. Elles sont décochées par défaut : la page est alors absente du menu, du pied de page et du plan du site, et son adresse renvoie une page introuvable. Cochez la case puis **Publish** pour la rétablir (environ une minute plus tard). Les contenus (image de la webcam, photos de la galerie) restent en place dans le Studio.
+
+#### La page « Histoire de l'association »
+
+Le document **Histoire de l'association** (colonne de gauche) a sa **propre page**, accessible depuis le **menu sandwich** et le pied de page, et non plus en fin de la page L'association. Tant que le document est **vide** (ni introduction, ni article, ni anecdote), la page est **invisible** : absente du menu, du pied de page et du plan du site, et son adresse renvoie une page introuvable. Dès que vous y saisissez du contenu et que vous publiez, elle apparaît (environ une minute après). La photo d'en-tête se règle dans Réglages du site, onglet « Photos d'en-tête ».

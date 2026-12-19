@@ -6,8 +6,8 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { disabledPageKeys } from "@/lib/optionalPages";
 import { sanityFetch } from "@/lib/sanity/fetch";
-import { siteSettingsQuery } from "@/lib/sanity/queries";
-import type { SiteSettings } from "@/lib/sanity/types";
+import { clubHistoryQuery, siteSettingsQuery } from "@/lib/sanity/queries";
+import type { ClubHistory, SiteSettings } from "@/lib/sanity/types";
 
 export const metadata: Metadata = {
   title: {
@@ -32,14 +32,17 @@ export default async function LocaleLayout({
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
-  const settings = await sanityFetch<SiteSettings | null>(siteSettingsQuery, null);
+  const [settings, history] = await Promise.all([
+    sanityFetch<SiteSettings | null>(siteSettingsQuery, null),
+    sanityFetch<ClubHistory | null>(clubHistoryQuery, null),
+  ]);
 
 
   return (
     <html lang={locale}>
       <body className="flex min-h-screen flex-col bg-ciel text-slate-700 antialiased">
         <NextIntlClientProvider messages={messages}>
-          <Header hiddenPages={disabledPageKeys(settings)} />
+          <Header hiddenPages={disabledPageKeys(settings, history)} />
           <main className="flex-1">{children}</main>
           <Footer />
         </NextIntlClientProvider>
