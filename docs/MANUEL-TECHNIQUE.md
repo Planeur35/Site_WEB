@@ -114,7 +114,8 @@ src/
   app/
     [locale]/                 # toutes les pages publiques, /fr et /en
       page.tsx                # accueil : photos qui défilent, chiffres clés, dernières actualités
-      club/                   # sections du club (#presentation, #plateforme, #formation…) et histoire
+      club/                   # sections de l'association (#presentation, #plateforme, #formation…)
+      histoire/               # histoire de l'association (masquée tant que le contenu est vide)
       planeurs/  adherer/  decouvrir/
       actualites/  actualites/[slug]/   # actualités et agenda (#agenda)
       recits/  galerie/  webcam/  liens/
@@ -179,7 +180,7 @@ Depuis la reprise du design de Site_WEB (octobre 2026), le contenu des pages vie
 | Page | Source du contenu (menu du Studio) | Visible en ligne |
 |---|---|---|
 | Accueil `/` | Réglages du site : photos d'accueil, accroche, chiffres clés ; 3 dernières Actualités | 🟢 sous 60 s |
-| L'association `/association` | Pages de l'association (une par section : présentation, plateforme, activité, formation, perfectionnement, compétition) et Histoire de l'association; ordre des rubriques : champ `sortOrder` de chaque page (vide = ordre habituel) | 🟢 sous 60 s |
+| L'association `/association` | Pages de l'association (une par section : présentation, plateforme, activité, formation, perfectionnement, compétition); ordre des rubriques : champ `sortOrder` de chaque page (vide = ordre habituel) | 🟢 sous 60 s |
 | Nos planeurs `/planeurs` | Nos planeurs (`aircraft`), triés par catégorie puis ordre | 🟢 sous 60 s |
 | Venez voler ! `/adherer` | Document « Page « Venez voler ! » » (type `joinPage`) : introduction « Rejoindre l'association », trois rubriques (Je découvre, J'apprends à piloter, Je suis breveté ou activité à la carte), comment s'inscrire ; sous-menu dans l'en-tête | 🟢 sous 60 s |
 | Venez essayer `/decouvrir` | Document « Page « Venez essayer » » (type `discoverPage`) : vols d'initiation, réservation et paiement en ligne (textes enrichis), questions fréquentes ; prix de la fiche `tariff` « Vol d'initiation » ; lien de paiement des Réglages ; sous-menu dans l'en-tête | 🟢 sous 60 s |
@@ -373,3 +374,8 @@ Analyse de planeur35.org faite le 11/10/2026 à partir de ce que le site expose 
 ### Pages optionnelles (Webcam, Galerie)
 
 Les champs `showWebcamPage` et `showGalleryPage` de Réglages du site (onglet « Pages optionnelles », décochés par défaut) commandent l'affichage des pages `/webcam` et `/galerie` : menu sandwich, pied de page (`lib/optionalPages.ts`), plan du site, et accès direct (`notFound()` tant qu'elles sont désactivées).
+
+### Histoire de l'association (`/histoire`, `/history`)
+
+Page dédiée, alimentée par le document unique `clubHistory`. Dans le menu sandwich et le pied de page seulement (clé `history` de `FULL_NAV`, plus dans le sous-menu de l'association). Même règle que Webcam et Galerie, mais pilotée par le contenu : `hasHistoryContent` (`lib/optionalPages.ts`) renvoie faux tant qu'il n'y a ni introduction, ni article, ni anecdote ; la page est alors absente du menu, du pied de page et du plan du site, et appelle `notFound()`.
+

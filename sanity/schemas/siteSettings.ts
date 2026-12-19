@@ -4,6 +4,7 @@ import { localizedBlocks, localizedString, localizedText, photoField } from './f
 // Keys of `pageHeroes` are read by the site (`PageHeroKey` in types.ts): do not rename them.
 const HERO_PAGES = [
   { name: 'club', title: 'L’association' },
+  { name: 'history', title: 'Histoire de l’association' },
   { name: 'gliders', title: 'Nos planeurs' },
   { name: 'join', title: 'Venez voler !' },
   { name: 'pricing', title: 'Tarifs' },

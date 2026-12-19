@@ -48,7 +48,7 @@
     },
     "club": {
       "title": "L’association",
-      "description": "L’association : présentation, la plateforme et sa zone de vol, la formation, le perfectionnement, la compétition et l’histoire de l’association."
+      "description": "L’association : présentation, la plateforme et sa zone de vol, la formation, le perfectionnement, la compétition et le handicap."
     },
     "gliders": {
       "title": "Nos planeurs",
@@ -93,6 +93,10 @@
     "pricing": {
       "title": "Les tarifs",
       "description": "Tous les tarifs de l’association de vol à voile Planeurs d’Ille-et-Vilaine, avec un exemple de coût d’une saison complète."
+    },
+    "history": {
+      "title": "Histoire de l’association",
+      "description": "L’histoire de l’association de vol à voile Planeurs d’Ille-et-Vilaine : ses débuts, ses moments marquants et ses anecdotes."
     }
   },
   "home": {
@@ -126,6 +130,10 @@
     "anecdote": "Anecdote",
     "partnersKicker": "Ils nous soutiennent",
     "partnersTitle": "Nos partenaires"
+  },
+  "history": {
+    "heroKicker": "Histoire",
+    "heroTitle": "Histoire de l’association"
   },
   "gliders": {
     "heroKicker": "La flotte",

@@ -93,6 +93,7 @@ export type PageHeroKey =
   | 'join'
   | 'discover'
   | 'pricing'
+  | 'history'
   | 'news'
   | 'stories'
   | 'gallery'

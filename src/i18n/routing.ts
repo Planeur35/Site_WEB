@@ -5,6 +5,10 @@ export const routing = defineRouting({
   defaultLocale: "fr",
   pathnames: {
     "/": "/",
+    "/histoire": {
+      fr: "/histoire",
+      en: "/history",
+    },
     "/club": {
       fr: "/association",
       en: "/the-association",

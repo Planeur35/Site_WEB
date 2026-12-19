@@ -20,7 +20,6 @@ export const CLUB_ANCHORS = {
   campaign: 'perfectionnement',
   competition: 'competition',
   disability: 'handicap',
-  history: 'histoire',
 } as const;
 
 /** The five entries of the top bar, with their drop-downs. */
@@ -68,7 +67,9 @@ export const HEADER_NAV: NavItem[] = [
 const HEADER_ENTRIES: NavItem[] = HEADER_NAV.map(({ key, href, pathname }) => ({ key, href, pathname }));
 
 export const FULL_NAV: NavItem[] = [
-  ...HEADER_ENTRIES.slice(0, 4),
+  HEADER_ENTRIES[0],
+  { key: 'history', href: '/histoire', pathname: '/histoire' },
+  ...HEADER_ENTRIES.slice(1, 4),
   { key: 'pricing', href: '/tarifs', pathname: '/tarifs' },
   ...HEADER_ENTRIES.slice(4),
   { key: 'stories', href: '/recits', pathname: '/recits' },
